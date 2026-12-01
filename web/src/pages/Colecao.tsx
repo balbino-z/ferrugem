@@ -71,7 +71,7 @@ export function Colecao() {
 
   return (
     <>
-      <Hero photo={photos.campanha[0]} />
+      <Hero photo={photos.hero ?? photos.campanha[0]} />
 
       <section id="colecao" className="wrap section">
         <div className="section-head">

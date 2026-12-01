@@ -74,9 +74,25 @@ async function save(file, region, target, { square = true, labelTop = 0 } = {}) 
   } else {
     buffer = await sharp(file).extract(r).toBuffer();
   }
+  // Cada quadro de uma grade 1024 tem ~485 px. Ampliar demais só cria borrão: no máximo 1,6x,
+  // com filtro lanczos3 e uma nitidez leve para recuperar a textura do tecido.
+  const meta = await sharp(buffer).metadata();
+  const side = Math.min(SIZE, Math.round(Math.min(meta.width, meta.height) * 1.6));
   let pipe = sharp(buffer);
-  pipe = square ? pipe.resize(SIZE, SIZE, { fit: "cover" }) : pipe.resize({ width: Math.round(SIZE * 1.4), withoutEnlargement: true });
-  await pipe.webp({ quality: 84 }).toFile(target);
+  pipe = square
+    ? pipe.resize(side, side, { fit: "cover", kernel: "lanczos3" })
+    : pipe.resize({ width: Math.min(Math.round(meta.width * 1.6), 1400), kernel: "lanczos3" });
+  await pipe.sharpen({ sigma: 0.7, m1: 0.6, m2: 2 }).webp({ quality: 92, smartSubsample: true, effort: 5 }).toFile(target);
+}
+
+/** Foto de campanha avulsa (não é grade): vai inteira, em alta, para o topo da home. */
+async function saveHero(file, target) {
+  mkdirSync(join(target, ".."), { recursive: true });
+  await sharp(file)
+    .resize({ width: 2400, withoutEnlargement: true, kernel: "lanczos3" })
+    .sharpen({ sigma: 0.5 })
+    .webp({ quality: 90, smartSubsample: true, effort: 5 })
+    .toFile(target);
 }
 
 async function main() {
@@ -92,12 +108,18 @@ async function main() {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
 
-  const manifest = { produtos: {}, campanha: [] };
+  const manifest = { produtos: {}, campanha: [], hero: null };
   const done = [];
 
   for (const f of files) {
     const name = basename(f, extname(f)).toLowerCase();
     const path = join(RAW, f);
+    if (name === "hero") {
+      await saveHero(path, join(OUT, "campanha", "hero.webp"));
+      manifest.hero = "/fotos/campanha/hero.webp";
+      done.push(`${f}: foto principal da home em alta`);
+      continue;
+    }
     const regions = await cells(path);
 
     if (CATALOGO[name]) {

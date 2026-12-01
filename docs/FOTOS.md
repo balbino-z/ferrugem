@@ -101,3 +101,7 @@ npm run fotos     # corta as grades e cria public/fotos/manifest.json
 O site lê o `manifest.json`: a foto 1 vira o card da vitrine, a foto 4 (a peça vestida) aparece quando o mouse passa no card, e a página do produto mostra a galeria inteira.
 
 **Honestidade:** as fotos são geradas por IA e as peças não existem. O rodapé do site e o README dizem isso.
+
+## Qualidade
+
+Cada quadro de uma grade 1024×1024 tem só ~485 px. Isso basta para os cards e a galeria, mas não para a foto do topo da home, que ocupa a tela inteira. Por isso a foto principal é gerada **sozinha**, horizontal (16:9), e salva como `hero.jpg`. O script usa essa foto inteira, sem cortar, até 2400 px. Nos quadros, ele amplia no máximo 1,6x, com filtro lanczos3 e uma nitidez leve.
