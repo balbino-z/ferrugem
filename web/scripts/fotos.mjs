@@ -16,25 +16,66 @@ const CATALOGO = {
 };
 const SLUGS = Object.values(CATALOGO).flat();
 
-async function cells(file) {
-  const img = sharp(file);
-  const { width, height } = await img.metadata();
-  const w = Math.floor(width / 2);
-  const h = Math.floor(height / 2);
-  const dx = Math.round(w * INSET);
-  const dy = Math.round(h * INSET);
-  return [0, 1, 2, 3].map((i) => ({
-    left: (i % 2) * w + dx,
-    top: Math.floor(i / 2) * h + dy,
-    width: w - dx * 2,
-    height: h - dy * 2,
-  }));
+// Quando o gerador escreve o nome da peça no alto do quadro, cortamos essa faixa (fração da altura).
+const LABEL_TOP = { "catalogo-1": 0.15 };
+
+/** Faixas (início, fim) de colunas ou linhas quase brancas: as margens e a linha entre os quadros. */
+function whiteRuns(values, limit = 246) {
+  const runs = [];
+  let start = -1;
+  values.forEach((v, i) => {
+    if (v > limit && start < 0) start = i;
+    if ((v <= limit || i === values.length - 1) && start >= 0) {
+      runs.push([start, v > limit ? i : i - 1]);
+      start = -1;
+    }
+  });
+  return runs;
 }
 
-async function save(file, region, target, square = true) {
+/** Os dois intervalos de conteúdo entre as faixas brancas; se não der para achar, divide ao meio. */
+function spans(values, size) {
+  const runs = whiteRuns(values).filter(([a, b]) => b - a >= 3);
+  const edges = [0, ...runs.flatMap(([a, b]) => [a, b + 1]), size];
+  const parts = [];
+  for (let i = 0; i < edges.length; i += 2) if (edges[i + 1] - edges[i] > size * 0.25) parts.push([edges[i], edges[i + 1]]);
+  if (parts.length === 2) return parts;
+  const half = Math.floor(size / 2);
+  const d = Math.round(half * INSET);
+  return [[d, half - d], [half + d, size - d]];
+}
+
+async function cells(file) {
+  const { data, info } = await sharp(file).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info;
+  const cols = Array.from({ length: W }, (_, x) => { let s = 0; for (let y = 0; y < H; y++) s += data[y * W + x]; return s / H; });
+  const rows = Array.from({ length: H }, (_, y) => { let s = 0; for (let x = 0; x < W; x++) s += data[y * W + x]; return s / W; });
+  const [xs, ys] = [spans(cols, W), spans(rows, H)];
+  const pad = 3; // alguns pixels para dentro, para não sobrar fio branco
+  return [0, 1, 2, 3].map((i) => {
+    const [x0, x1] = xs[i % 2];
+    const [y0, y1] = ys[Math.floor(i / 2)];
+    return { left: x0 + pad, top: y0 + pad, width: x1 - x0 - pad * 2, height: y1 - y0 - pad * 2 };
+  });
+}
+
+async function save(file, region, target, { square = true, labelTop = 0 } = {}) {
   mkdirSync(join(target, ".."), { recursive: true });
-  let pipe = sharp(file).extract(region);
-  pipe = square ? pipe.resize(SIZE, SIZE, { fit: "cover" }) : pipe.resize({ width: SIZE * 1.4, withoutEnlargement: true });
+  let r = region;
+  let buffer;
+  if (labelTop > 0) {
+    // tira a faixa do texto e completa com a cor do fundo do próprio quadro, para continuar quadrado
+    const cut = Math.round(r.height * labelTop);
+    r = { ...r, top: r.top + cut, height: r.height - cut };
+    const { data } = await sharp(file).extract({ left: r.left + 4, top: r.top + r.height - 8, width: 4, height: 4 }).raw().toBuffer({ resolveWithObject: true });
+    const background = { r: data[0], g: data[1], b: data[2] };
+    const extra = r.width - r.height;
+    buffer = await sharp(file).extract(r).extend({ top: Math.floor(extra / 2), bottom: Math.ceil(extra / 2), background }).toBuffer();
+  } else {
+    buffer = await sharp(file).extract(r).toBuffer();
+  }
+  let pipe = sharp(buffer);
+  pipe = square ? pipe.resize(SIZE, SIZE, { fit: "cover" }) : pipe.resize({ width: Math.round(SIZE * 1.4), withoutEnlargement: true });
   await pipe.webp({ quality: 84 }).toFile(target);
 }
 
@@ -62,13 +103,13 @@ async function main() {
     if (CATALOGO[name]) {
       // foto 1 de cada produto: a peça de frente
       for (const [i, slug] of CATALOGO[name].entries()) {
-        await save(path, regions[i], join(OUT, slug, "1.webp"));
+        await save(path, regions[i], join(OUT, slug, "1.webp"), { labelTop: LABEL_TOP[name] ?? 0 });
         (manifest.produtos[slug] ??= [])[0] = `/fotos/${slug}/1.webp`;
       }
       done.push(`${f}: 4 fotos de frente`);
     } else if (name === "campanha") {
       for (const i of [0, 1, 2, 3]) {
-        await save(path, regions[i], join(OUT, "campanha", `${i + 1}.webp`), false);
+        await save(path, regions[i], join(OUT, "campanha", `${i + 1}.webp`), { square: false });
         manifest.campanha.push(`/fotos/campanha/${i + 1}.webp`);
       }
       done.push(`${f}: 4 fotos de campanha`);

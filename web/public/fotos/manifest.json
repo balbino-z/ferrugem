@@ -1,0 +1,38 @@
+{
+  "produtos": {
+    "camisa-bigode-fino": [
+      "/fotos/camisa-bigode-fino/1.webp"
+    ],
+    "calca-alfaiataria-rebelde": [
+      "/fotos/calca-alfaiataria-rebelde/1.webp"
+    ],
+    "jaqueta-oficina": [
+      "/fotos/jaqueta-oficina/1.webp",
+      "/fotos/jaqueta-oficina/2.webp",
+      "/fotos/jaqueta-oficina/3.webp",
+      "/fotos/jaqueta-oficina/4.webp",
+      "/fotos/jaqueta-oficina/5.webp"
+    ],
+    "bone-bigodao": [
+      "/fotos/bone-bigodao/1.webp"
+    ],
+    "camiseta-mal-comportada": [
+      "/fotos/camiseta-mal-comportada/1.webp"
+    ],
+    "moletom-ferrugem": [
+      "/fotos/moletom-ferrugem/1.webp"
+    ],
+    "sobrecamisa-tijolo": [
+      "/fotos/sobrecamisa-tijolo/1.webp"
+    ],
+    "sacola-alfaiate": [
+      "/fotos/sacola-alfaiate/1.webp"
+    ]
+  },
+  "campanha": [
+    "/fotos/campanha/1.webp",
+    "/fotos/campanha/2.webp",
+    "/fotos/campanha/3.webp",
+    "/fotos/campanha/4.webp"
+  ]
+}
