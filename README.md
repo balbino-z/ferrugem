@@ -75,6 +75,7 @@ cd web && npm test        # 20 testes (Vitest + Testing Library)
 ## Documentos
 - [PRD](docs/PRD.md): problema, escopo e critérios de pronto
 - [Como explicar o projeto](docs/ENTREVISTA.md): decisões e perguntas de entrevista
+- [Fotos geradas por IA](docs/FOTOS.md): prompts em grade 2×2 e `npm run fotos`, que corta as grades e liga as fotos no site (sem foto, o site usa os desenhos SVG)
 
 ## Próximos passos
 Token em cookie `HttpOnly`, paginação, E2E com Playwright no CI, pagamento em sandbox e deploy público.

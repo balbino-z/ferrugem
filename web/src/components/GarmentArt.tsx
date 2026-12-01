@@ -130,7 +130,7 @@ function renderGarment(type: ArtType, main: string, detail: string, s: Stroke) {
           <path d="M44 66L156 66L168 200L32 200Z" fill={main} {...s} />
           <path d="M44 88L156 88" fill="none" {...s} opacity="0.5" />
           <path d={MUSTACHE} transform="translate(100 140) scale(1.4)" fill={detail} />
-          <text x="100" y="180" textAnchor="middle" fontFamily="Bagel Fat One, sans-serif" fontSize="14" fill={detail}>
+          <text x="100" y="180" textAnchor="middle" fontFamily="Archivo, Arial Black, sans-serif" fontWeight="900" fontSize="14" fill={detail}>
             FERRUGEM
           </text>
         </g>
@@ -138,10 +138,11 @@ function renderGarment(type: ArtType, main: string, detail: string, s: Stroke) {
   }
 }
 
-/** Fundo do card: a cor da paleta que mais contrasta com a peça. */
-const BACKDROPS = ["#F5DDB2", "#E0752D", "#A8241C", "#4B2A1D"];
+/** Fundo das miniaturas: o mesmo cinza quente das fotos de estúdio, para desenho e foto conviverem. */
+const STUDIO = "#E6E3DE";
+const STUDIO_DARK = "#D6D1C9";
 
 export function backdropFor(main: string, detail: string): string {
-  const used = [main.toUpperCase(), detail.toUpperCase()];
-  return BACKDROPS.find((c) => !used.includes(c)) ?? "#F5DDB2";
+  const light = [main, detail].some((c) => c.toUpperCase() === "#F5DDB2" || c.toUpperCase() === "#E8DCC4");
+  return light ? STUDIO_DARK : STUDIO;
 }

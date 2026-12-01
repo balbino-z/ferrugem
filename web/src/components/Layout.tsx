@@ -5,10 +5,10 @@ import { MUSTACHE } from "./GarmentArt";
 export function Logo() {
   return (
     <Link to="/" className="logo" aria-label="Ferrugem, página inicial">
-      <svg viewBox="-32 -14 64 28" width="40" height="18" aria-hidden="true">
+      <svg viewBox="-32 -14 64 28" width="34" height="15" aria-hidden="true">
         <path d={MUSTACHE} fill="currentColor" />
       </svg>
-      <span>Ferrugem</span>
+      <span>FERRUGEM</span>
     </Link>
   );
 }
@@ -20,13 +20,18 @@ export function Layout() {
   return (
     <>
       <a href="#conteudo" className="skip">Pular para o conteúdo</a>
+      <div className="announce">Coleção Oficina · peças limitadas com modelagem própria</div>
       <header className="top">
         <div className="wrap top-inner">
-          <Logo />
-          <nav aria-label="Principal" className="top-nav">
+          <nav aria-label="Categorias" className="top-left">
             <NavLink to="/" end>Coleção</NavLink>
-            {user ? <NavLink to="/pedidos">Pedidos</NavLink> : null}
+            <Link to="/?categoria=jaquetas">Jaquetas</Link>
+            <Link to="/?categoria=calcas">Calças</Link>
+          </nav>
+          <Logo />
+          <nav aria-label="Conta" className="top-right">
             {user?.role === "ADMIN" ? <NavLink to="/admin">Admin</NavLink> : null}
+            {user ? <NavLink to="/pedidos">Pedidos</NavLink> : null}
             {user ? (
               <button
                 className="linklike"
@@ -51,11 +56,14 @@ export function Layout() {
       </main>
       <footer className="foot">
         <div className="wrap foot-inner">
-          <p>
-            <strong>Ferrugem</strong> é uma marca fictícia, criada como projeto de portfólio por Vinícius Balbino. Nenhum
-            pagamento é real.
+          <div className="foot-brand">
+            <span className="foot-word">FERRUGEM</span>
+            <p>Bem cortado, mal-comportado.</p>
+          </div>
+          <p className="foot-note">
+            Marca fictícia criada como projeto de portfólio por Vinícius Balbino. Peças, fotos (geradas por IA) e pedidos
+            são de demonstração; nenhum pagamento é real.
           </p>
-          <p>Bem cortado, mal-comportado.</p>
         </div>
       </footer>
     </>

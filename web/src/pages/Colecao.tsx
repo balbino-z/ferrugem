@@ -1,25 +1,48 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { GarmentArt } from "../components/GarmentArt";
 import { ProductCard } from "../components/ProductCard";
 import { api } from "../lib/api";
+import { usePhotos } from "../lib/photos";
 import { CATEGORIES, type Product } from "../lib/types";
 
 const SIZES = ["P", "M", "G", "GG", "38", "40", "42", "44", "U"];
 const PRICES = [
   { value: "", label: "Qualquer preço" },
-  { value: "10000", label: "Até R$ 100" },
-  { value: "20000", label: "Até R$ 200" },
-  { value: "30000", label: "Até R$ 300" },
+  { value: "15000", label: "Até R$ 150" },
+  { value: "25000", label: "Até R$ 250" },
+  { value: "40000", label: "Até R$ 400" },
 ];
 
+function Hero({ photo }: { photo?: string }) {
+  return (
+    <section className={`hero ${photo ? "hero-photo" : "hero-poster"}`} aria-label="Coleção Oficina">
+      {photo ? <img src={photo} alt="Modelos vestindo a Coleção Oficina diante de uma porta de oficina enferrujada" className="hero-img" /> : (
+        <div className="poster" aria-hidden="true">
+          <span className="poster-word">FERRU</span>
+          <span className="poster-word poster-word-2">GEM</span>
+          <svg className="grain" width="100%" height="100%">
+            <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" /></filter>
+            <rect width="100%" height="100%" filter="url(#grao)" />
+          </svg>
+        </div>
+      )}
+      <div className="hero-copy wrap">
+        <p className="eyebrow">Coleção Oficina · 2027</p>
+        <h1>Bem cortado, <span>mal-comportado.</span></h1>
+        <a href="#colecao" className="btn">Ver a coleção</a>
+      </div>
+    </section>
+  );
+}
+
 export function Colecao() {
-  // os filtros moram na URL: dá para mandar o link de "camisas até R$ 200" para alguém
+  // os filtros moram na URL: dá para mandar o link de "calças até R$ 250" para alguém
   const [params, setParams] = useSearchParams();
   const category = params.get("categoria") ?? "";
   const size = params.get("tamanho") ?? "";
   const maxPrice = params.get("ate") ?? "";
   const sort = params.get("ordem") ?? "";
+  const photos = usePhotos();
 
   const [products, setProducts] = useState<Product[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -44,42 +67,15 @@ export function Colecao() {
   }
 
   const hasFilters = Boolean(category || size || maxPrice || sort);
+  const look = photos.campanha.slice(1, 4);
 
   return (
     <>
-      <section className="hero">
-        <div className="wrap hero-inner">
-          <div className="hero-copy">
-            <p className="eyebrow">Coleção Oficina · Verão 2027</p>
-            <h1>
-              Bem cortado,
-              <br />
-              <span>mal-comportado.</span>
-            </h1>
-            <p className="lead">
-              Alfaiataria que aguenta o dia inteiro. Tecido pesado, corte reto, bigode bordado onde ninguém espera.
-            </p>
-            <a href="#colecao" className="btn">
-              Ver a coleção
-            </a>
-          </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="hero-tile t1">
-              <GarmentArt type="jacket" main="#E0752D" detail="#4B2A1D" />
-            </div>
-            <div className="hero-tile t2">
-              <GarmentArt type="cap" main="#A8241C" detail="#F5DDB2" />
-            </div>
-            <div className="hero-tile t3">
-              <GarmentArt type="shirt" main="#F5DDB2" detail="#4B2A1D" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero photo={photos.campanha[0]} />
 
       <section id="colecao" className="wrap section">
         <div className="section-head">
-          <h2>A coleção</h2>
+          <h2>{CATEGORIES.find((c) => c.value === category)?.label ?? "Coleção Oficina"}</h2>
           <p className="muted">{products ? `${products.length} ${products.length === 1 ? "peça" : "peças"}` : ""}</p>
         </div>
 
@@ -106,9 +102,7 @@ export function Colecao() {
               <select id="f-tamanho" value={size} onChange={(e) => setFilter("tamanho", e.target.value)}>
                 <option value="">Todos</option>
                 {SIZES.map((s) => (
-                  <option key={s} value={s}>
-                    {s === "U" ? "Único" : s}
-                  </option>
+                  <option key={s} value={s}>{s === "U" ? "Único" : s}</option>
                 ))}
               </select>
             </label>
@@ -116,9 +110,7 @@ export function Colecao() {
               <span>Preço</span>
               <select id="f-preco" value={maxPrice} onChange={(e) => setFilter("ate", e.target.value)}>
                 {PRICES.map((p) => (
-                  <option key={p.value} value={p.value}>
-                    {p.label}
-                  </option>
+                  <option key={p.value} value={p.value}>{p.label}</option>
                 ))}
               </select>
             </label>
@@ -131,26 +123,41 @@ export function Colecao() {
               </select>
             </label>
             {hasFilters ? (
-              <button className="linklike" onClick={() => setParams({}, { replace: true })}>
-                Limpar filtros
-              </button>
+              <button className="linklike" onClick={() => setParams({}, { replace: true })}>Limpar filtros</button>
             ) : null}
           </div>
         </div>
 
         {error ? <p className="alert">{error}</p> : null}
-        {!products && !error ? <div className="grid">{Array.from({ length: 8 }, (_, i) => <div key={i} className="card skeleton" />)}</div> : null}
+        {!products && !error ? (
+          <div className="grid">{Array.from({ length: 8 }, (_, i) => <div key={i} className="card skeleton" />)}</div>
+        ) : null}
         {products && products.length === 0 ? (
           <p className="empty">Nenhuma peça com esses filtros. Tente outro tamanho ou limpe os filtros.</p>
         ) : null}
         {products && products.length > 0 ? (
           <div className="grid">
             {products.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} photos={photos.produtos[p.slug]} />
             ))}
           </div>
         ) : null}
       </section>
+
+      {look.length === 3 ? (
+        <section className="lookbook" aria-label="Lookbook">
+          <div className="wrap lookbook-inner">
+            <div className="lookbook-copy">
+              <p className="eyebrow">Lookbook</p>
+              <h2>Feita para a rua, cortada como alfaiataria.</h2>
+              <p className="muted">Lona pesada, lã fria, rebite de cobre e o bigode bordado onde ninguém espera.</p>
+            </div>
+            {look.map((src, i) => (
+              <img key={src} src={src} alt={`Lookbook da Coleção Oficina, foto ${i + 1}`} loading="lazy" className={`look look-${i + 1}`} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

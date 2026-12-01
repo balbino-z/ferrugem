@@ -1,0 +1,9 @@
+-- Coleção Oficina: descrições mais detalhadas, alinhadas às fotos de catálogo (docs/FOTOS.md)
+update products set description = 'Camisa de tricoline 100% algodão com modelagem boxy e ombro caído. Pesponto aparente em café, botões de corozo e bigode bordado no bolso. Etiqueta tecida FERRUGEM na lateral.' where slug = 'camisa-bigode-fino';
+update products set description = 'Alfaiataria larga em lã fria café, com pregas duplas, vinco marcado e reguladores laterais com fivela de metal. A barra cai sobre o tênis; o cós tem fita interna laranja.' where slug = 'calca-alfaiataria-rebelde';
+update products set description = 'Jaqueta de trabalho em lona pesada lavada, cor ferrugem. Quatro bolsos com costura tripla, rebites de cobre, gola de veludo cotelê café e botões de metal. Modelagem curta e quadrada.', color_main = '#C4581F' where slug = 'jaqueta-oficina';
+update products set description = 'Boné de seis gomos em sarja lavada vermelho-tijolo. Bigode bordado em alto-relevo creme na frente e regulagem de couro com fivela de latão.' where slug = 'bone-bigodao';
+update products set description = 'Camiseta boxy de malha pesada (300 g/m²), gola canelada grossa e lavagem levemente envelhecida. Bigode em silk puff creme no peito.' where slug = 'camiseta-mal-comportada';
+update products set description = 'Moletom de felpa pesada com capuz forrado em creme, bolso canguru e bigode bordado no peito. Lavagem desbotada e modelagem levemente ampla.', color_main = '#C4581F' where slug = 'moletom-ferrugem';
+update products set description = 'Sobrecamisa de flanela escovada em xadrez tijolo e café, com forro matelassê, bolsos com lapela e botões de pressão. Camisa no calor, casaco no frio.' where slug = 'sobrecamisa-tijolo';
+update products set description = 'Sacola de lona crua pesada com alças de couro café presas por rebites de cobre e bigode estampado em vermelho-tijolo. Cabe o notebook e a marmita.', color_main = '#E8DCC4' where slug = 'sacola-alfaiate';

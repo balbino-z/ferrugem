@@ -3,10 +3,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { backdropFor, GarmentArt } from "../components/GarmentArt";
 import { api, ApiError } from "../lib/api";
 import { formatPrice } from "../lib/format";
+import { usePhotos } from "../lib/photos";
 import { useSession } from "../lib/session";
 
 export function Sacola() {
   const { user, cart, setCart, ready } = useSession();
+  const photos = usePhotos();
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -51,7 +53,11 @@ export function Sacola() {
             {items.map((l) => (
               <li key={l.id} className="line">
                 <Link to={`/p/${l.slug}`} className="line-art" style={{ background: backdropFor(l.colorMain, l.colorDetail) }}>
-                  <GarmentArt type={l.artType} main={l.colorMain} detail={l.colorDetail} title={l.name} />
+                  {photos.produtos[l.slug]?.[0] ? (
+                    <img src={photos.produtos[l.slug][0]} alt={l.name} />
+                  ) : (
+                    <GarmentArt type={l.artType} main={l.colorMain} detail={l.colorDetail} title={l.name} />
+                  )}
                 </Link>
                 <div className="line-info">
                   <h3><Link to={`/p/${l.slug}`}>{l.name}</Link></h3>
