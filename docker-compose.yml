@@ -1,0 +1,42 @@
+# Sobe a loja inteira: docker compose up --build  ->  http://localhost:8081
+# Valores de demonstração; em produção viriam de um arquivo .env fora do Git.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ferrugem
+      POSTGRES_USER: ferrugem
+      POSTGRES_PASSWORD: ferrugem
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ferrugem -d ferrugem"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/ferrugem
+      DB_USER: ferrugem
+      DB_PASSWORD: ferrugem
+      JWT_SECRET: ${JWT_SECRET:-segredo-de-demonstracao-troque-em-producao-32b}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@ferrugem.dev}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ferrugem-admin}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  web:
+    build: ./web
+    depends_on:
+      - api
+    ports:
+      - "8081:80"
+
+volumes:
+  dados:
