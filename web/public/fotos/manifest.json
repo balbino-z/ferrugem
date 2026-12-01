@@ -1,10 +1,32 @@
 {
   "produtos": {
-    "camisa-bigode-fino": [
-      "/fotos/camisa-bigode-fino/1.webp"
+    "bone-bigodao": [
+      "/fotos/bone-bigodao/1.webp",
+      "/fotos/bone-bigodao/2.webp",
+      "/fotos/bone-bigodao/3.webp",
+      "/fotos/bone-bigodao/4.webp",
+      "/fotos/bone-bigodao/5.webp"
     ],
     "calca-alfaiataria-rebelde": [
-      "/fotos/calca-alfaiataria-rebelde/1.webp"
+      "/fotos/calca-alfaiataria-rebelde/1.webp",
+      "/fotos/calca-alfaiataria-rebelde/2.webp",
+      "/fotos/calca-alfaiataria-rebelde/3.webp",
+      "/fotos/calca-alfaiataria-rebelde/4.webp",
+      "/fotos/calca-alfaiataria-rebelde/5.webp"
+    ],
+    "camisa-bigode-fino": [
+      "/fotos/camisa-bigode-fino/1.webp",
+      "/fotos/camisa-bigode-fino/2.webp",
+      "/fotos/camisa-bigode-fino/3.webp",
+      "/fotos/camisa-bigode-fino/4.webp",
+      "/fotos/camisa-bigode-fino/5.webp"
+    ],
+    "camiseta-mal-comportada": [
+      "/fotos/camiseta-mal-comportada/1.webp",
+      "/fotos/camiseta-mal-comportada/2.webp",
+      "/fotos/camiseta-mal-comportada/3.webp",
+      "/fotos/camiseta-mal-comportada/4.webp",
+      "/fotos/camiseta-mal-comportada/5.webp"
     ],
     "jaqueta-oficina": [
       "/fotos/jaqueta-oficina/1.webp",
@@ -13,20 +35,26 @@
       "/fotos/jaqueta-oficina/4.webp",
       "/fotos/jaqueta-oficina/5.webp"
     ],
-    "bone-bigodao": [
-      "/fotos/bone-bigodao/1.webp"
-    ],
-    "camiseta-mal-comportada": [
-      "/fotos/camiseta-mal-comportada/1.webp"
-    ],
     "moletom-ferrugem": [
-      "/fotos/moletom-ferrugem/1.webp"
+      "/fotos/moletom-ferrugem/1.webp",
+      "/fotos/moletom-ferrugem/2.webp",
+      "/fotos/moletom-ferrugem/3.webp",
+      "/fotos/moletom-ferrugem/4.webp",
+      "/fotos/moletom-ferrugem/5.webp"
     ],
     "sobrecamisa-tijolo": [
-      "/fotos/sobrecamisa-tijolo/1.webp"
+      "/fotos/sobrecamisa-tijolo/1.webp",
+      "/fotos/sobrecamisa-tijolo/2.webp",
+      "/fotos/sobrecamisa-tijolo/3.webp",
+      "/fotos/sobrecamisa-tijolo/4.webp",
+      "/fotos/sobrecamisa-tijolo/5.webp"
     ],
     "sacola-alfaiate": [
-      "/fotos/sacola-alfaiate/1.webp"
+      "/fotos/sacola-alfaiate/1.webp",
+      "/fotos/sacola-alfaiate/2.webp",
+      "/fotos/sacola-alfaiate/3.webp",
+      "/fotos/sacola-alfaiate/4.webp",
+      "/fotos/sacola-alfaiate/5.webp"
     ]
   },
   "campanha": [
